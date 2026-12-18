@@ -57,6 +57,16 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pergunta: p }),
       })
+
+      if (res.status === 429) {
+        atualizarUltimo({
+          erro: true,
+          resposta:
+            'Você atingiu o limite de perguntas por enquanto. Tente novamente mais tarde.',
+        })
+        return
+      }
+
       if (!res.ok) throw new Error('erro')
       const dados = await res.json()
       atualizarUltimo({ resposta: dados.resposta, fontes: dados.fontes })
